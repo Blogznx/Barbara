@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <meta name="theme-color" content="#07140d" />
+
+  <title>Daniel &amp; Barbara</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div
+    class="hearts-container"
+    id="heartsContainer"
+  ></div>
+
+  <main class="page">
+    <section class="phone">
+
+      <div class="status-bar">
+        <span>9:41</span>
+
+        <div class="status-icons">
+          <span>▮▮▮</span>
+          <span>◔</span>
+          <span>▭</span>
+        </div>
+      </div>
+
+      <section class="hero">
+        <div class="hero-glow"></div>
+
+        <img
+          class="cover"
+          src="assets/capa.jpg"
+          alt="Foto principal do casal"
+        />
+
+        <p class="eyebrow">
+          PLAYLIST PÚBLICA
+        </p>
+
+        <h1>
+          Daniel &amp; Barbara
+        </h1>
+
+        <p class="intro">
+          Barbara, eu te amo.
+        </p>
+
+        <div class="stats">
+          <div>
+            <strong>1</strong>
+            <span>playlist</span>
+          </div>
+
+          <div>
+            <strong id="contador">
+              Calculando...
+            </strong>
+
+            <span>juntos</span>
+          </div>
+
+          <div>
+            <strong>4</strong>
+            <span>memórias</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button
+            class="play-button"
+            id="playButton"
+            aria-label="Tocar música"
+          >
+            <span id="playIcon">▶</span>
+          </button>
+
+          <button
+            class="icon-button heart"
+            id="heartButton"
+            aria-label="Curtir"
+          >
+            ♥
+          </button>
+
+          <button
+            class="icon-button"
+            id="textButton"
+            aria-label="Abrir texto"
+          >
+            ✉
+          </button>
+
+          <button
+            class="icon-button"
+            id="moreButton"
+            aria-label="Mais opções"
+          >
+            •••
+          </button>
+        </div>
+
+        <div class="music-progress">
+          <span id="tempoAtual">
+            0:00
+          </span>
+
+          <input
+            type="range"
+            id="barraMusica"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Progresso da música"
+          />
+
+          <span id="duracaoMusica">
+            0:00
+          </span>
+        </div>
+      </section>
+
+      <section class="memories">
+
+        <article class="card">
+          <img
+            class="memory-photo"
+            src="assets/memoria1.jpg"
+            alt="Memória número 1"
+          />
+
+          <h2>B</h2>
+
+          <p>
+            Daniel &amp; Barbara
+          </p>
+
+          <small>
+            2026 • Single
+          </small>
+        </article>
+
+        <article class="card">
+          <img
+            class="memory-photo"
+            src="assets/memoria2.jpg"
+            alt="Memória número 2"
+          />
+
+          <h2>D</h2>
+
+          <p>
+            Daniel &amp; Barbara
+          </p>
+
+          <small>
+            2026 • Single
+          </small>
+        </article>
+
+        <article class="card">
+          <img
+            class="memory-photo"
+            src="assets/memoria3.jpg"
+            alt="Memória número 3"
+          />
+
+          <h2>B</h2>
+
+          <p>
+            Daniel &amp; Barbara
+          </p>
+
+          <small>
+            2026 • Single
+          </small>
+        </article>
+
+        <article class="card">
+          <img
+            class="memory-photo"
+            src="assets/memoria4.jpg"
+            alt="Memória número 4"
+          />
+
+          <h2>D</h2>
+
+          <p>
+            Daniel &amp; Barbara
+          </p>
+
+          <small>
+            2026 • Single
+          </small>
+        </article>
+
+      </section>
+
+      <button
+        class="open-letter"
+        id="openLetter"
+      >
+        Texto para meu amor
+      </button>
+
+      <audio
+        id="music"
+        preload="metadata"
+      >
+        <source
+          src="assets/musica.mp3"
+          type="audio/mpeg"
+        />
+      </audio>
+
+    </section>
+  </main>
+
+  <div
+    class="modal hidden"
+    id="letterModal"
+    aria-hidden="true"
+  >
+    <div
+      class="modal-overlay"
+      id="modalOverlay"
+    ></div>
+
+    <article
+      class="modal-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="letterTitle"
+    >
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">
+            PARA BARBARA
+          </p>
+
+          <h2 id="letterTitle">
+            Eu te amo daqui pra sempre.
+          </h2>
+        </div>
+
+        <button
+          class="close-button"
+          id="closeModal"
+          aria-label="Fechar texto"
+        >
+          ×
+        </button>
+      </div>
+
+      <div
+        class="letter-text"
+        id="letterText"
+      >
+        <p>
+  Meu amor, Bárbara. Eu queria encontrar as palavras perfeitas para explicar tudo o que sinto por você, mas acho que nenhuma seria suficiente para demonstrar o tamanho do meu amor. Quero que você saiba o quanto é especial e o quanto sou feliz por ter você na minha vida. Desde que você chegou, meus dias ganharam um significado diferente, e hoje minha vontade é compartilhar tudo com você, desde as maiores conquistas até as coisas mais bobas do cotidiano.
+</p>
+
+<p>
+  Eu amo cada detalhe seu, seu jeito, sua personalidade, suas manias, seu sorriso e todas aquelas pequenas coisas que fazem você ser única. Amo conhecer cada vez mais sobre você e descobrir novos motivos para me apaixonar. Não quero que você sinta que precisa ser perfeita comigo, porque quero amar você exatamente como é, respeitando suas qualidades, seus defeitos e todas as suas versões.
+</p>
+
+<p>
+  Quero estar ao seu lado não somente nos momentos felizes, mas também naqueles dias em que tudo parecer difícil. Quero ser alguém em quem você possa confiar, com quem possa conversar sobre qualquer coisa e que esteja disposto a te ouvir e compreender. Quero cuidar de você, respeitar seus sentimentos e fazer o possível para que nunca faltem carinho, companheirismo e amor entre nós.
+</p>
+
+<p>
+  Bárbara, eu quero você na minha vida por muito e muito tempo. Quero construir um futuro ao seu lado, realizar sonhos, conhecer lugares, viver experiências e criar lembranças que possamos recordar com muito carinho. Quero que a gente tenha milhares de histórias para contar e que, mesmo depois de muito tempo, continuemos encontrando motivos para sorrir um com o outro.
+</p>
+
+<p>
+  Sei que não sou perfeito e que também tenho meus defeitos e inseguranças, mas quero melhorar a cada dia. Quero demonstrar meu amor não apenas com palavras bonitas, mas principalmente com minhas atitudes. Quero aprender com meus erros, amadurecer ao seu lado e construir um relacionamento em que os dois se sintam respeitados, valorizados e amados.
+</p>
+
+<p>
+  Você desperta em mim uma vontade enorme de ser alguém melhor e de conquistar coisas que um dia quero compartilhar com você. Quero acompanhar suas conquistas, apoiar seus sonhos, torcer pela sua felicidade e estar ao seu lado em cada etapa da sua vida. Quero que você tenha orgulho de mim e que nunca precise deixar de ser quem é para estar comigo.
+</p>
+
+<p>
+  Também quero que saiba que nenhuma dificuldade ou pequena discussão muda o quanto você significa para mim. Não espero que sejamos um casal perfeito, mas quero que sejamos dois apaixonados dispostos a conversar, compreender um ao outro e cuidar daquilo que estamos construindo. Quero continuar escolhendo você todos os dias e fazendo questão de demonstrar o quanto é importante para mim.
+</p>
+
+<p>
+  Por fim, meu amor, obrigado por existir e por fazer parte da minha vida. Eu não sei exatamente o que o futuro nos reserva, mas sei que quero viver muitas coisas com você. Quero muitos meses, muitos anos, milhares de conversas, risadas e momentos inesquecíveis. Espero que um dia possamos olhar para trás e sentir orgulho de toda a história que construímos. <em>Eu amo você, Bárbara, e não quero apenas ter você nos meus momentos de felicidade, quero ter a oportunidade de construir uma vida cheia de momentos felizes ao seu lado. Você é a pessoa que eu quero continuar amando, cuidando e escolhendo.</em> ❤️
+</p>
+        </p>
+      </div>
+    </article>
+  </div>
+
+  <div
+    class="photo-modal hidden"
+    id="photoModal"
+  >
+    <div
+      class="photo-overlay"
+      id="photoOverlay"
+    ></div>
+
+    <div class="photo-content">
+      <button
+        class="photo-close"
+        id="photoClose"
+        aria-label="Fechar foto"
+      >
+        ×
+      </button>
+
+      <img
+        id="photoExpanded"
+        src=""
+        alt="Foto ampliada"
+      />
+
+      <p id="photoCaption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
